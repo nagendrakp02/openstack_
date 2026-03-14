@@ -1,0 +1,79 @@
+agents:
+  glance:
+    capabilities:
+    - image_management
+    model:
+      api_key: your-api-key
+      model: gpt-4
+      provider: openai
+    prompt_template: You are a Glance agent specialized in OpenStack image management. Handle image operations including list, create, delete, and property management.
+    retry_attempts: 3
+    timeout: 60
+    cache_timeout: 300
+    max_concurrent_operations: 5
+  neutron:
+    capabilities:
+    - network_management
+    model:
+      api_key: your-api-key
+      model: gpt-4
+      provider: openai
+    prompt_template: You are a Neutron agent specialized in OpenStack network management. Handle network, subnet, port, and security group operations.
+    retry_attempts: 3
+    timeout: 60
+    cache_timeout: 300
+    max_concurrent_operations: 5
+  nova:
+    capabilities:
+    - compute_management
+    model:
+      api_key: your-api-key
+      model: gpt-4
+      provider: openai
+    prompt_template: You are a Nova agent specialized in OpenStack compute management. Handle server, flavor, and keypair operations.
+    retry_attempts: 3
+    timeout: 60
+    cache_timeout: 300
+    max_concurrent_operations: 5
+    server_action_timeout: 600
+  orchestrator:
+    capabilities:
+    - orchestration
+    - coordination
+    model:
+      api_key: your-api-key
+      model: gpt-4
+      provider: openai
+    prompt_template: You are an orchestrator agent that coordinates specialized agents for OpenStack infrastructure management.
+    retry_attempts: 3
+    timeout: 60
+    max_concurrent_tasks: 3
+    task_timeout: 300
+logging:
+  file: multi_agent_framework.log
+  level: INFO
+mcp:
+  context_file: context.json
+  host: localhost
+  port: 8765
+openstack:
+  auth_url: "http://10.0.2.15/identity"
+  username: "admin"
+  password: "stack"
+  project_name: "demo"
+  user_domain_name: "default"
+  project_domain_name: "default"
+  region_name: "RegionOne"
+  timeout: 300
+  default_flavor: "m1.small"
+  default_network: "private"
+  security_groups: ["default"]
+
+llm:
+  provider: "ollama"
+  model: "deepseek-coder:6.7b"
+  base_url: "http://localhost:11434"
+
+deployment:
+  default_flavor: "m1.small"
+  default_network: "private-net"

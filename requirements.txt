@@ -1,0 +1,36 @@
+# Core dependencies for MCP-Enabled Multi-Agent Framework
+# Multi-Agent Framework
+autogen==0.2.5
+pydantic==2.8.2
+
+# OpenStack Integration
+python-openstackclient==7.3.0
+openstacksdk==1.0.0
+
+# Model Context Protocol
+mcp==0.1.0
+
+# Natural Language Processing
+nltk==3.8.1
+spacy==3.7.4
+transformers==4.41.2
+torch==2.3.0
+
+# CLI and Command Execution
+click==8.1.7
+subprocess32==3.5.4
+
+# Configuration and Utilities
+pyyaml==6.0.1
+python-dotenv==1.0.0
+colorlog==6.8.0
+
+# Development and Testing
+pytest==8.2.2
+pytest-asyncio==0.23.6
+black==24.4.2
+flake8==7.0.0
+
+# Optional: For enhanced CLI experience
+rich==13.7.1
+typer==0.12.3
